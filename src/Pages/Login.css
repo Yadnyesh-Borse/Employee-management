@@ -1,0 +1,182 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Page */
+.login-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: #f4f6f8;
+}
+
+/* Login Container */
+.login-container {
+  width: 100%;
+  max-width: 450px;
+  background: #ffffff;
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* Main Heading */
+.login-title {
+  text-align: center;
+  font-size: 28px;
+  color: #222;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+/* Login Heading */
+.login-heading {
+  text-align: center;
+  font-size: 24px;
+  color: #444;
+  margin-bottom: 30px;
+}
+
+/* Form */
+.login-form {
+  width: 100%;
+}
+
+/* Each Input Section */
+.form-group {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+/* Label */
+.form-label {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 7px;
+}
+
+/* Input */
+.form-input {
+  width: 100%;
+  height: 45px;
+  padding: 0 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  font-size: 15px;
+  transition: 0.3s ease;
+}
+
+/* Input focus */
+.form-input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+}
+
+/* Error Input */
+.form-input.input-error {
+  border-color: #dc3545;
+}
+
+/* Error Message */
+.error-message {
+  margin-top: 5px;
+  color: #dc3545;
+  font-size: 13px;
+}
+
+/* Login Button */
+.login-button {
+  width: 100%;
+  height: 45px;
+  border: none;
+  border-radius: 6px;
+  background: #007bff;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+/* Button Hover */
+.login-button:hover {
+  background: #0056b3;
+}
+
+/* Button Click */
+.login-button:active {
+  transform: scale(0.98);
+}
+
+
+/* =========================
+   Tablet
+========================= */
+
+@media (max-width: 768px) {
+  .login-container {
+    max-width: 400px;
+    padding: 30px;
+  }
+
+  .login-title {
+    font-size: 25px;
+  }
+
+  .login-heading {
+    font-size: 22px;
+  }
+}
+
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 480px) {
+  .login-page {
+    padding: 15px;
+  }
+
+  .login-container {
+    width: 100%;
+    padding: 25px 20px;
+    border-radius: 10px;
+  }
+
+  .login-title {
+    font-size: 21px;
+  }
+
+  .login-heading {
+    font-size: 20px;
+    margin-bottom: 25px;
+  }
+
+  .form-label {
+    font-size: 14px;
+  }
+
+  .form-input {
+    height: 42px;
+    font-size: 14px;
+  }
+
+  .login-button {
+    height: 42px;
+    font-size: 15px;
+  }
+
+  .error-message {
+    font-size: 12px;
+  }
+}
