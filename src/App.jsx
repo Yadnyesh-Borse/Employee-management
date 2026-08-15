@@ -8,7 +8,6 @@ import Dashboard from './Pages/Dashboard/Dashboard'
 
 
 
-
 function App() {
   return (
     
@@ -17,6 +16,7 @@ function App() {
         <Route path="/" element={<Login/>} />
          <Route path="/dashboard" element={<ProtectedRoutes><Dashboard/></ProtectedRoutes>} />
          <Route path="/employeelist" element={<EmployeeList/>} />
+         
       </Routes>
       
     

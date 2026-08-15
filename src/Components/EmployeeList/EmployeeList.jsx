@@ -1,27 +1,7 @@
 
 import "./EmployeeList.css"
-function EmployeeList() {
-    const Employeedata=[
-        {
-            id:101,
-            name:"Yadnyesh Borse",
-            email:"yanyesh123@gmail.com",
-            role:"Frontend Developer"
-        },
-        {
-            id:102,
-            name:"Gauri Borse",
-            email:"gauri123@gmail.com",
-            role:"Backend Developer"
-        },
-        {
-            id:103,
-            name:"Gaurav Borse",
-            email:"gaurav123@gmail.com",
-            role:"API Developer"
-        },
-
-    ]
+function EmployeeList({employeedata}) {
+    
   return (
     <div className="employee-table-container">
   <table className="employee-table">
@@ -35,7 +15,7 @@ function EmployeeList() {
     </thead>
 
     <tbody className="employee-table-body">
-      {Employeedata.map((emp) => (
+      {employeedata.map((emp) => (
         <tr key={emp.id}>
           <td>{emp.id}</td>
           <td>{emp.name}</td>
