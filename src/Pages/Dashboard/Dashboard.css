@@ -1,0 +1,119 @@
+/* Main Dashboard */
+
+.dashboard-container {
+  min-height: 100vh;
+  background-color: #f5f7fb;
+}
+
+/* Header */
+
+.dashboard-header {
+  width: 100%;
+  min-height: 70px;
+  padding: 15px 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background-color: #2563eb;
+  color: white;
+  box-sizing: border-box;
+}
+
+.dashboard-title {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 600;
+}
+
+/* Content */
+
+.dashboard-content {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+.dashboard-welcome {
+  margin: 0 0 25px;
+  font-size: 26px;
+  color: #1f2937;
+}
+
+.employee-list-wrapper {
+  width: 100%;
+}
+
+/* Logout Button */
+
+.logout-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+
+  background-color: #dc2626;
+  color: white;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.logout-btn:hover {
+  background-color: #b91c1c;
+}
+
+/* =========================
+   Tablet
+========================= */
+
+@media (max-width: 768px) {
+  .dashboard-header {
+    padding: 15px 20px;
+  }
+
+  .dashboard-title {
+    font-size: 20px;
+  }
+
+  .dashboard-content {
+    padding: 20px;
+  }
+
+  .dashboard-welcome {
+    font-size: 22px;
+  }
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 480px) {
+  .dashboard-header {
+    padding: 15px;
+  }
+
+  .dashboard-title {
+    font-size: 17px;
+  }
+
+  .logout-btn {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  .dashboard-content {
+    padding: 15px 10px;
+  }
+
+  .dashboard-welcome {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+}
