@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "./Login.css";
+import { useNavigate } from "react-router-dom";
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -9,6 +10,8 @@ function Login() {
     email: "",
     password: "",
   });
+
+  const navigation=useNavigate()
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -38,7 +41,8 @@ function Login() {
     setError(newError);
 
     if (isValid) {
-      alert("Welcome");
+      localStorage.setItem("isAuthenticated", "true");
+      navigation("/dashboard")
     }
   };
 
@@ -58,15 +62,16 @@ function Login() {
 
           {/* Email */}
           <div className="form-group">
-            <label className="form-label">
+            <label className="form-label" htmlFor="email">
               Email
             </label>
 
             <input
               className={`form-input ${error.email ? "input-error" : ""}`}
-              type="Email"
+              type="email"
               placeholder="Enter Email ID"
               value={email}
+              id="email"
               onChange={(e) => {
                 setEmail(e.target.value);
                 setError((prev) => ({
@@ -85,7 +90,7 @@ function Login() {
 
           {/* Password */}
           <div className="form-group">
-            <label className="form-label">
+            <label className="form-label" htmlFor="password">
               Password
             </label>
 
@@ -96,6 +101,7 @@ function Login() {
               type="password"
               placeholder="Enter Password"
               value={password}
+              id="password"
               onChange={(e) => {
                 setPassword(e.target.value);
                 setError((prev) => ({
