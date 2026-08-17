@@ -15,7 +15,20 @@
   transition: 0.2s ease;
 
 }
+.pagination{
+   width: 100%;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+  padding: 25px;
+  margin-top: 30px;
 
+  background: #ffffff;
+
+  border-radius: 10px;
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
 .dashboard-container {
   min-height: 100vh;
   background: #f5f7fb;

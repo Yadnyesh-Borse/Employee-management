@@ -7,6 +7,7 @@ import AddEmployee from "../../Components/AddEmployee/AddEmployee";
 function Dashboard() {
   const[selectedEmp,setSelectedEmp]=useState(null)
   const[search,setSearch]=useState("")
+  const[currentPage,setCurrentPage]=useState(1)
   const[employeedata,setEmployeedata]=useState([
     {
             id:101,
@@ -25,7 +26,8 @@ function Dashboard() {
             name:"Gaurav Borse",
             email:"gaurav123@gmail.com",
             role:"API Developer"
-        },])
+        },
+      ])
   const navigate=useNavigate()
   const handleLogout=()=>{
   localStorage.removeItem("isAuthenticated");
@@ -72,7 +74,17 @@ function Dashboard() {
   emp.email.toLowerCase().includes(search.toLowerCase())
   ||emp.role.toLowerCase().includes(search.toLowerCase()))
       
+  //Pagination feature
+  const employeesPerPage=2;
+  const indexOfLastEmployee = currentPage *employeesPerPage
   
+  const indexOfFirstEmployee =indexOfLastEmployee-employeesPerPage
+  
+  
+   const currentEmployee =filterEmployees.slice(indexOfFirstEmployee,indexOfLastEmployee)
+  const totalPages=Math.ceil(
+    filterEmployees.length/employeesPerPage
+  )
   
     
 
@@ -100,7 +112,13 @@ function Dashboard() {
     </h2>
  
     <div className="employee-list-wrapper">
-      <EmployeeList searchdata={filterEmployees} onEditEmployee={handleEditEmployee} onDeleteEmployee={onDeleteEmployee}/>
+      <EmployeeList searchdata={currentEmployee} onEditEmployee={handleEditEmployee} onDeleteEmployee={onDeleteEmployee}/>
+      <div className="pagination">
+        <button className="logout-btn" onClick={()=>setCurrentPage((prev)=>prev-1)} disabled={currentPage === 1}
+        >Prev</button>
+        <span>{currentPage}</span><span>of</span><span>{totalPages}</span>
+        <button className="logout-btn" onClick={()=>setCurrentPage((prev)=>prev+1)} disabled={currentPage === totalPages} >Next</button>
+      </div>
     </div>
       <div className="add-employee-wrapper">
   <AddEmployee
