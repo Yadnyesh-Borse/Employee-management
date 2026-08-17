@@ -1,6 +1,6 @@
 
 import "./EmployeeList.css"
-function EmployeeList({employeedata}) {
+function EmployeeList({searchdata,onEditEmployee,onDeleteEmployee}) {
     
   return (
     <div className="employee-table-container">
@@ -11,19 +11,31 @@ function EmployeeList({employeedata}) {
         <th>name</th>
         <th>email</th>
         <th>role</th>
+        <th>Action</th>
       </tr>
     </thead>
 
     <tbody className="employee-table-body">
-      {employeedata.map((emp) => (
-        <tr key={emp.id}>
-          <td>{emp.id}</td>
-          <td>{emp.name}</td>
-          <td>{emp.email}</td>
-          <td>{emp.role}</td>
-        </tr>
-      ))}
-    </tbody>
+  {searchdata.map((emp) => {
+
+    return (
+      <tr key={emp.id}>
+        <td>{emp.id}</td>
+        <td>{emp.name}</td>
+        <td>{emp.email}</td>
+        <td>{emp.role}</td>
+        <td>
+          <button onClick={() => onEditEmployee(emp)} className="op-btns">
+            Edit
+          </button>
+          <button onClick={()=>onDeleteEmployee(emp.id)} className="op-btns">
+            Delete
+          </button>
+        </td>
+      </tr>
+    );
+  })}
+</tbody>
   </table>
 </div>
   )

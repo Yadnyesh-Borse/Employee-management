@@ -5,6 +5,8 @@ import { useState } from "react";
 import AddEmployee from "../../Components/AddEmployee/AddEmployee";
 
 function Dashboard() {
+  const[selectedEmp,setSelectedEmp]=useState(null)
+  const[search,setSearch]=useState("")
   const[employeedata,setEmployeedata]=useState([
     {
             id:101,
@@ -33,9 +35,46 @@ function Dashboard() {
 
   //Add Employee
   const handleAddEmployee=(newEmployee)=>{
-      setEmployeedata([...employeedata,newEmployee])
+      setEmployeedata((prev)=>[...prev,newEmployee])
 
-     }  
+     } 
+     
+  //Edit Employee
+  const handleEditEmployee = (emp) => {
+  
+    setSelectedEmp(emp);
+};
+   
+   //update Employee
+   const onUpdateEmployee=(updateEmployee)=>{
+     setEmployeedata((prev)=>
+      prev.map((emp)=>emp.id === updateEmployee.id ? updateEmployee:emp)
+    )
+    setSelectedEmp(null)
+     
+   }
+   //Delete Emp
+   const onDeleteEmployee=(id)=>{
+    const confirmDelete=window.confirm(
+        "Are you sure you want to delete this employee?"
+    )
+    if(!confirmDelete){
+      return;
+    }
+    
+    setEmployeedata((prev)=>
+    prev.filter((emp)=>emp.id !==id))
+
+   }
+   //Search Employee
+  
+  const filterEmployees=employeedata.filter((emp)=>emp.name.toLowerCase().includes(search.toLowerCase()) ||
+  emp.email.toLowerCase().includes(search.toLowerCase())
+  ||emp.role.toLowerCase().includes(search.toLowerCase()))
+      
+  
+  
+    
 
 
   return (
@@ -44,10 +83,15 @@ function Dashboard() {
     <h1 className="dashboard-title">
       Employee Management System
     </h1>
+     
+     <input className="search-box" type="text" placeholder="Search here..." 
+     onChange={(e)=>setSearch(e.target.value)} />
+     
 
     <button className="logout-btn" onClick={handleLogout}>
       Logout
     </button>
+    
   </header>
 
   <main className="dashboard-content">
@@ -56,9 +100,15 @@ function Dashboard() {
     </h2>
  
     <div className="employee-list-wrapper">
-      <EmployeeList employeedata={employeedata}/>
+      <EmployeeList searchdata={filterEmployees} onEditEmployee={handleEditEmployee} onDeleteEmployee={onDeleteEmployee}/>
     </div>
-    <AddEmployee onAddEmployee={handleAddEmployee}/>
+      <div className="add-employee-wrapper">
+  <AddEmployee
+    onAddEmployee={handleAddEmployee}
+    selectedEmp={selectedEmp}
+    onUpdateEmployee={onUpdateEmployee}
+  />
+</div>
   </main>
 </div>
   );
