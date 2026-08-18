@@ -1,14 +1,17 @@
 import { useNavigate } from "react-router-dom";
 import EmployeeList from "../../Components/EmployeeList/EmployeeList";
 import "./Dashboard.css"
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AddEmployee from "../../Components/AddEmployee/AddEmployee";
 
 function Dashboard() {
   const[selectedEmp,setSelectedEmp]=useState(null)
   const[search,setSearch]=useState("")
   const[currentPage,setCurrentPage]=useState(1)
-  const[employeedata,setEmployeedata]=useState([
+  const[employeedata,setEmployeedata]=useState(()=>{
+    const savedemployee=localStorage.getItem("employee");
+    return savedemployee ? JSON.parse(savedemployee):
+    [
     {
             id:101,
             name:"Yadnyesh Borse",
@@ -27,7 +30,8 @@ function Dashboard() {
             email:"gaurav123@gmail.com",
             role:"API Developer"
         },
-      ])
+      ]
+  })
   const navigate=useNavigate()
   const handleLogout=()=>{
   localStorage.removeItem("isAuthenticated");
@@ -38,6 +42,7 @@ function Dashboard() {
   //Add Employee
   const handleAddEmployee=(newEmployee)=>{
       setEmployeedata((prev)=>[...prev,newEmployee])
+      alert("Employee Added Succesfully")
 
      } 
      
@@ -86,8 +91,16 @@ function Dashboard() {
     filterEmployees.length/employeesPerPage
   )
   
-    
+    useEffect(()=>{
+       if(currentPage >totalPages && totalPages>0){
+        setCurrentPage(1)
+       }
+    },[currentPage,totalPages])
 
+    useEffect(()=>{
+       localStorage.setItem("employee",JSON.stringify(employeedata))
+    },[employeedata])
+ 
 
   return (
     <div className="dashboard-container">

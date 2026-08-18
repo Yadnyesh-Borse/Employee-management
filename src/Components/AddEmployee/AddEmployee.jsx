@@ -78,9 +78,15 @@ const roleRegex = /^[A-Za-z\s]+$/;
      else{
         onAddEmployee(employee)
      }
-      
+      setName("")
+      setEmail("")
+      setRole("")
      
-      
+      setError({
+  name: "",
+  email: "",
+  role: ""
+});
    
     
    }
