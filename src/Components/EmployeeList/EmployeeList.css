@@ -1,0 +1,103 @@
+.employee-table-container {
+  width: 100%;
+  padding: 20px;
+  overflow-x: auto;
+}
+
+.op-btns {
+  padding: 10px 20px;
+  margin-left: 5px;
+  border: none;
+  border-radius: 6px;
+
+  background-color: #4f4d4d;
+  color: white;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+.employee-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Header */
+.employee-table-head {
+  background-color: #2563eb;
+  color: white;
+}
+
+.employee-table th,
+.employee-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.employee-table th {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.employee-table td {
+  font-size: 16px;
+  font-weight: 600;
+  color: #374151;
+}
+
+/* Hover */
+.employee-table-body tr:hover {
+  background-color: #f3f4f6;
+}
+
+/* Remove border from last row */
+.employee-table-body tr:last-child td {
+  border-bottom: none;
+}
+
+/* =========================
+   Tablet
+========================= */
+
+@media (max-width: 768px) {
+  .employee-table-container {
+    padding: 15px;
+  }
+
+  .employee-table {
+    min-width: 550px;
+  }
+
+  .employee-table th,
+  .employee-table td {
+    padding: 12px;
+  }
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 480px) {
+  .employee-table-container {
+    padding: 10px;
+  }
+
+  .employee-table {
+    min-width: 500px;
+  }
+
+  .employee-table th,
+  .employee-table td {
+    padding: 10px;
+    font-size: 13px;
+  }
+}

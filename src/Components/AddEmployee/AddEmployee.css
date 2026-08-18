@@ -1,0 +1,102 @@
+/* AddEmployee.css */
+
+.AddEmployee-box {
+  width: 100%;
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+}
+
+.AddEmployee-box form {
+  display: flex;
+  flex-direction: column;
+}
+
+.AddEmployee-box span {
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+}
+
+.AddEmployee-box input {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 5px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+  outline: none;
+  box-sizing: border-box;
+  transition: 0.2s ease;
+}
+
+.AddEmployee-box input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+.AddEmployee-box p {
+  margin: 4px 0 15px;
+  color: #dc2626;
+  font-size: 13px;
+}
+
+.AddEmployee-box button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 6px;
+  background-color: #2563eb;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.AddEmployee-box button:hover {
+  background-color: #1d4ed8;
+}
+
+.AddEmployee-box button:active {
+  transform: scale(0.98);
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .AddEmployee-box {
+    max-width: 90%;
+    padding: 25px;
+    margin: 25px auto;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .AddEmployee-box {
+    max-width: 95%;
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 8px;
+  }
+
+  .AddEmployee-box span {
+    font-size: 14px;
+  }
+
+  .AddEmployee-box input {
+    padding: 11px 12px;
+    font-size: 14px;
+  }
+
+  .AddEmployee-box button {
+    padding: 11px;
+    font-size: 15px;
+  }
+}

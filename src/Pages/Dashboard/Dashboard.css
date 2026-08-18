@@ -1,0 +1,195 @@
+/* Dashboard.css */
+
+* {
+  box-sizing: border-box;
+}
+.search-box{
+  width: 30%;
+  padding: 12px 14px;
+  margin-bottom: 5px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+  outline: none;
+  box-sizing: border-box;
+  transition: 0.2s ease;
+
+}
+.pagination{
+   width: 100%;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+  padding: 25px;
+  margin-top: 30px;
+
+  background: #ffffff;
+
+  border-radius: 10px;
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+.dashboard-container {
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+/* ================= HEADER ================= */
+
+.dashboard-header {
+  width: 100%;
+  min-height: 70px;
+  padding: 15px 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: #1e293b;
+}
+
+.dashboard-title {
+  margin: 0;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.logout-btn {
+  padding: 10px 20px;
+
+  border: none;
+  border-radius: 6px;
+
+  background: #dc2626;
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background: #b91c1c;
+}
+
+/* ================= MAIN ================= */
+
+.dashboard-content {
+  width: 100%;
+  max-width: 1200px;
+
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+.dashboard-welcome {
+  margin: 0 0 25px;
+
+  color: #1e293b;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* ================= EMPLOYEE LIST ================= */
+
+.employee-list-wrapper {
+  width: 100%;
+
+  padding: 20px;
+  margin-bottom: 30px;
+
+  background: #ffffff;
+
+  border-radius: 10px;
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+
+  overflow-x: auto;
+}
+
+/* ================= ADD EMPLOYEE ================= */
+
+.add-employee-wrapper {
+  width: 100%;
+
+  padding: 25px;
+  margin-top: 30px;
+
+  background: #ffffff;
+
+  border-radius: 10px;
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* ================= TABLET ================= */
+
+@media (max-width: 768px) {
+
+  .dashboard-header {
+    padding: 15px 20px;
+  }
+
+  .dashboard-title {
+    font-size: 20px;
+  }
+
+  .dashboard-content {
+    padding: 25px 15px;
+  }
+
+  .dashboard-welcome {
+    font-size: 21px;
+  }
+
+  .employee-list-wrapper {
+    padding: 15px;
+  }
+
+  .add-employee-wrapper {
+    padding: 20px;
+  }
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 480px) {
+
+  .dashboard-header {
+    flex-direction: column;
+    gap: 15px;
+
+    padding: 20px 15px;
+  }
+
+  .dashboard-title {
+    font-size: 19px;
+    text-align: center;
+  }
+
+  .logout-btn {
+    width: 100%;
+    max-width: 150px;
+  }
+
+  .dashboard-content {
+    padding: 20px 10px;
+  }
+
+  .dashboard-welcome {
+    font-size: 19px;
+    text-align: center;
+  }
+
+  .employee-list-wrapper {
+    padding: 10px;
+    margin-bottom: 20px;
+  }
+
+  .add-employee-wrapper {
+    padding: 15px;
+    margin-top: 20px;
+  }
+}
